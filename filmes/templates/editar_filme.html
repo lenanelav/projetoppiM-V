@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Filme{% endblock %}
+
+{% block content %}
+    <h2>Editar Filme</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Alterações</button>
+    </form>
+{% endblock %}

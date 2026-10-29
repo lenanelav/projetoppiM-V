@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Assistir Filme{% endblock %}
+
+{% block content %}
+    <h2>Assistir Filme</h2>
+    <p><strong>Título:</strong> {{ filme.titulo }}</p>
+    <p><strong>Descrição:</strong> {{ filme.descricao }}</p>
+    <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
+    <p><strong>Duração:</strong> {{ filme.duracao }} minutos</p>
+    <a href="{% url 'listar_filmes' %}">Voltar para a lista de filmes</a>
+    <a href="{% url 'detalhes_filme' filme.id %}">Detalhes do Filme</a>
+{% endblock %}
