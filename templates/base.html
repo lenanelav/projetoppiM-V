@@ -24,7 +24,18 @@
                 <!-- Links Dinâmicos de Autenticação -->
                 {% if user.is_authenticated %}
                     <li>
-                        <a href="{% url 'pessoas:perfil_usuario' %}">👤 {{ user.username }}</a>
+                        <a href="{% url 'pessoas:perfil_usuario' %}" class="user-link">
+                            {% if user.perfil.foto %}
+                                <img 
+                                src="{{ user.perfil.foto.url }}" 
+                                alt="{{ user.username }}" class="foto-nav">
+                            {% endif %}
+                                <!-- Avatar padrão caso o usuário não tenha enviado foto -->
+                                 <img 
+                                 src="{% static 'img/default-avatar.png' %}" 
+                                 alt="{{ user.username }}" 
+                                 class="foto-nav">
+                        </a>
                     </li>
                     <li>
                         <a href="{% url 'pessoas:logout' %}">Sair</a>

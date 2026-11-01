@@ -26,3 +26,8 @@ O administrador terá acesso também a:
     - Página para correção de dados de algum filme já cadastrado.
 - *Usuário*: usuario lista
     - Aqui ele pode vizualizar todos os usuários cadastrados
+
+
+Perfis publicos:
+nome: valentina
+senha: lenanelav123

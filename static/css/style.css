@@ -1,8 +1,3 @@
-* {
-    background-color: bisque;
-    color: black;
-}
-
 :root {
      --bg-dark-primary: #12181f;
      --bg-dark-card: #1b2430;
@@ -12,7 +7,7 @@
      --text-muted: #a0aec0;
 } 
 
-body { 
+* { 
         background-color: var(--bg-dark-primary); 
         color: var(--text-primary); 
         font-family: 'Inter', sans-serif; 
@@ -27,4 +22,41 @@ body {
 .card-filme:hover {
     transform: translateY(-5px); 
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
+}
+
+a{
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+/* Foto pequena para a barra de navegação (cabeçalho) \*/ 
+.foto-nav { 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    flex-shrink: 0; /* Impede que a foto seja espremida \*/
+    border: 2px solid #2ecc71; 
+    /* Borda verde de destaque \*/ 
+    display: inline-block; 
+    vertical-align: middle; 
+} 
+
+/* Foto grande para a página de perfil \*/ 
+.foto-perfil { 
+    width: 140px; 
+    height: 140px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 4px solid #2ecc71; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+}
+
+/* Alinha a foto e o nome do usuário lado a lado no cabeçalho \*/ 
+.user-link { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; /* Espaço horizontal entre a foto e o nome */ 
+    text-decoration: none; 
+    vertical-align: middle; 
 }
