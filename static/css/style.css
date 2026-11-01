@@ -2,3 +2,29 @@
     background-color: bisque;
     color: black;
 }
+
+:root {
+     --bg-dark-primary: #12181f;
+     --bg-dark-card: #1b2430;
+     --accent-green: #2ecc71;
+     --accent-yellow: #f1c40f;
+     --text-primary: #f8f9fa;
+     --text-muted: #a0aec0;
+} 
+
+body { 
+        background-color: var(--bg-dark-primary); 
+        color: var(--text-primary); 
+        font-family: 'Inter', sans-serif; 
+} 
+
+.card-filme { background-color: var(--bg-dark-card); 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    border-radius: 12px; 
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+} 
+
+.card-filme:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
+}

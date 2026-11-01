@@ -19,10 +19,11 @@ from django.urls import include, path
 from django.shortcuts import render
 
 def home(request):
-    return render(request, 'login.html')
+    return render(request, 'base.html')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
     path('filmes/', include('filmes.urls')),
+    path('pessoas/', include('pessoas.urls')),
 ]

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil do Usuário{% endblock %}
+
+{% block content %}
+<div class="card bg-dark text-white shadow-sm p-4 col-md-6 mx-auto">
+    <h2 class="mb-3"> Meu Perfil </h2>
+    <hr class="border-secondary">
+    
+    <p><strong>Nome:</strong> {{ usuario.username }}</p>
+    <p><strong>Email:</strong> {{ usuario.email|default:"Não informado" }}</p>
+    <p><strong>Data de Cadastro:</strong> {{ usuario.date\_joined|date:"d/m/Y" }}</p>
+
+    {% if perfil.telefone %}
+        <p><strong>Telefone:</strong> {{ perfil.telefone }}</p>
+    {% endif %}
+
+    <div>
+        <a href="{% url 'pessoas:logout' %}" class="btn btn-outline-danger">Sair da Conta</a>
+    </div>
+
+</div>
+{% endblock %}
