@@ -1,14 +1,31 @@
 {% extends 'base.html' %}
 
-{% block title %}Listar Filmes{% endblock %}
+{% block title %}Catálogo de Filmes{% endblock %}
 
 {% block content %}
-    <h2>Listar Filmes</h2>
-    <ul>
-        {% for filme in filmes %}
-            <li>
-                <a href="{% url 'detalhes_filme' filme.id %}">{{ filme.titulo }}</a>
-            </li>
-        {% endfor %}
-    </ul>
+<h2 class="mb-4 text-white">Catálogo de Filmes</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">Catálogo de Filmes</h2>
+    <!-- Botão que leva para o formulário de cadastro -->
+    <a href="{% url 'filmes:adicionar_filme' %}" class="btn btn-primary">Adicionar Novo Filme</a>
+</div>
+
+<div class="row">
+    {% for filme in filmes %}
+        <div class="col-md-4 col-lg-3 mb-4">
+            <div class="card card-filme h-100 shadow-sm">
+                <!-- Capa Informações do filme -->
+                <div class="card-body">
+                    <h5 class="card-title text-white fw-bold">{{ filme.titulo }}</h5>
+                    <p class="card-text text-muted small">{{ filme.sinopse|truncatewords:15 }}</p>
+                    <a href="{% url 'filmes:detalhes_filme' filme.id %}" class="btn btn-sm btn-outline-light">Ver Detalhes</a>
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+        <p class="text-muted">Nenhum filme cadastrado.</p>
+    {% endfor %}
+</div>
 {% endblock %}

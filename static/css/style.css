@@ -1,4 +1,202 @@
-* {
-    background-color: bisque;
-    color: black;
+/* ==========================================================================
+   Locadora MV - Tema Dark/Cinema Elegante
+   ========================================================================== */
+
+:root {
+    --bg-main: #0c0e14;
+    --bg-card: rgba(22, 27, 38, 0.85);
+    --bg-card-hover: rgba(30, 37, 52, 0.95);
+    --accent-red: #e50914;
+    --accent-red-glow: rgba(229, 9, 20, 0.35);
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(229, 9, 20, 0.5);
+    --radius: 14px;
+}
+
+/* --- Base & Tipografia --- */
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(229, 9, 20, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.6) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main, .container {
+    flex: 1;
+}
+
+/* --- Cabecalho & Navegação --- */
+.navbar {
+    background: rgba(12, 14, 20, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.9rem 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand {
+    color: var(--accent-red) !important;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px var(--accent-red-glow);
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+}
+
+.nav-link:hover {
+    color: var(--text-main) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Cards do Catálogo --- */
+.card-filme {
+    background: var(--bg-card);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.card-filme::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-filme:hover {
+    transform: translateY(-6px);
+    background: var(--bg-card-hover);
+    border-color: var(--border-highlight);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-red-glow) !important;
+}
+
+.card-filme:hover::before {
+    opacity: 1;
+}
+
+.card-filme .card-title {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card-filme .card-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* --- Formulários (Adicionar / Editar) --- */
+form {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form textarea,
+form select {
+    width: 100%;
+    background-color: rgba(12, 14, 20, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: var(--accent-red);
+    box-shadow: 0 0 12px var(--accent-red-glow);
+    background-color: rgba(12, 14, 20, 0.9);
+}
+
+/* --- Botões --- */
+.btn-primary, button[type="submit"] {
+    background: linear-gradient(135deg, #e50914 0%, #b80710 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px var(--accent-red-glow);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover, button[type="submit"]:hover {
+    background: linear-gradient(135deg, #f40d1a 0%, #c90812 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.5);
+}
+
+.btn-outline-light {
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Rodapé --- */
+footer {
+    background: rgba(12, 14, 20, 0.9);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 1.8rem 0;
+    margin-top: 4rem;
+    font-size: 0.9rem;
 }
