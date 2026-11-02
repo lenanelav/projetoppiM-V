@@ -5,6 +5,12 @@
 {% block content %}
 <h2 class="mb-4 text-white">Catálogo de Filmes</h2>
 
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">Catálogo de Filmes</h2>
+    <!-- Botão que leva para o formulário de cadastro -->
+    <a href="{% url 'filmes:adicionar_filme' %}" class="btn btn-primary">Adicionar Novo Filme</a>
+</div>
+
 <div class="row">
     {% for filme in filmes %}
         <div class="col-md-4 col-lg-3 mb-4">

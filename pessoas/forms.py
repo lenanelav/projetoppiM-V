@@ -10,14 +10,14 @@ class UserRegisterForm(UserCreationForm):
         required=False,
         label="Telefone",
         widget=forms.TextInput(attrs={
-            'placeholder': '(84) 4002-8922'})
+            'placeholder': '(00) 0000-0000'})
         )
     biografia = forms.CharField(
         max_length=500, 
         required=False,
         label="Biografia",
         widget=forms.Textarea(attrs={'rows': 3,
-            'placeholder': 'Quem é você? Não surta!'}),
+            'placeholder': 'Quem é você?'}),
         )
     foto = forms.ImageField(
         required=False,
