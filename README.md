@@ -1,5 +1,9 @@
 # projetoppiM&V
 
+Estrutura dos arquivos
+Projeto Django = locadora
+Aplicativos (app) = filmes e pessoas
+
 - *Login*: credenciamento
     - Informar nome e senha para ser direcionado ao seu perfil
 
@@ -28,6 +32,8 @@ O administrador terá acesso também a:
     - Aqui ele pode vizualizar todos os usuários cadastrados
 
 
-Perfis publicos:
+Perfis públicos:
 nome: valentina
 senha: lenanelav123
+
+O projeto deve rodar dentro de um ambiente virtual com o django instalado.
