@@ -4,10 +4,14 @@
 
 {% block content %}
     <h2>Detalhes do Filme</h2>
+    {% if filme.capa %}
+        <img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}" class="capa-filme">
+    {% endif %}
     <p><strong>Título:</strong> {{ filme.titulo }}</p>
     <p><strong>Descrição:</strong> {{ filme.descricao }}</p>
     <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
     <p><strong>Duração:</strong> {{ filme.duracao }} minutos</p>
    <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
+   <a href="{% url 'filmes:editar_filme' filme.id %}">Editar Filme</a>
    <a href="{% url 'filmes:assistir_filme' filme.id %}">Assistir Filme</a>
 {% endblock %}

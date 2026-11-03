@@ -45,3 +45,23 @@ class UserRegisterForm(UserCreationForm):
                 )
             )
         return user
+
+
+# Edição do perfil: dados do User (nome e email) + dados do Perfil
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['username', 'email']
+
+
+class PerfilForm(forms.ModelForm):
+    class Meta:
+        model = Perfil
+        fields = ['foto', 'telefone', 'biografia']
+        widgets = {
+            'telefone': forms.TextInput(attrs={'placeholder': '(00) 0000-0000'}),
+            'biografia': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Quem é você?'}),
+        }
+        labels = {
+            'foto': 'Foto de Perfil',
+        }

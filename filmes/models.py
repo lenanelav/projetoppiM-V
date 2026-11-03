@@ -5,6 +5,7 @@ class Filme(models.Model):
     descricao = models.TextField() 
     ano_lancamento = models.IntegerField()
     duracao = models.IntegerField() # em minutos
+    capa = models.ImageField(upload_to='capas_filmes/', blank=True, null=True)
 
     def __str__(self):
         return self.titulo

@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Locadora MV{% endblock %}</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     {% block extra_head %}{% endblock %}
@@ -29,12 +32,13 @@
                                 <img 
                                 src="{{ user.perfil.foto.url }}" 
                                 alt="{{ user.username }}" class="foto-nav">
-                            {% endif %}
+                            {% else %}
                                 <!-- Avatar padrão caso o usuário não tenha enviado foto -->
-                                 <img 
-                                 src="{% static 'img/default-avatar.png' %}" 
-                                 alt="{{ user.username }}" 
+                                 <img
+                                 src="{% static 'img/default-avatar.png' %}"
+                                 alt="{{ user.username }}"
                                  class="foto-nav">
+                            {% endif %}
                         </a>
                     </li>
                     <li>
