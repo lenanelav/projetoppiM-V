@@ -18,7 +18,7 @@ O usuário comum deve ter acesso às seguintes telas:
     - Aqui, os principais filmes são exibidos em cartazes (com a capa do filme, quando cadastrada). O usuário pode interagir com eles passando o cursor, e clicar em qualquer parte do card abre a tela de detalhes. Além de acesso ao próprio perfil
 
 - *Tela detalhes*: filme (id)
-    - Nessa página, serão exibidas as informações que cabem ao usuário. Como: gênero, ano, diretor, duração em minutos, cartaz, trailer (opcional), sinopse e o play.
+    - Nessa página, serão exibidas as informações que cabem ao usuário. Como: ano, diretor, duração em minutos, cartaz, trailer , sinopse e o play.
     - É possível adicionar o filme à lista pessoal de curtidos.
 
 - *Play*: filme assistir
@@ -28,7 +28,7 @@ O administrador terá acesso também a:
 - *Criação*: filme adicionar
     - Lista os filmes existentes (apenas nome), abaixo do formulário de adição de filmes.
     - Será apresentado a um formulário onde devem ser inseridas todas as informações do filme:
-        gênero, ano, diretor, duração em minutos, cartaz (campo **capa**, upload de imagem), trailer (opcional), sinopse e o vídeo para o play.
+        ano, diretor, duração em minutos, cartaz (campo **capa**, upload de imagem), trailer (link de YouTube), sinopse e o vídeo para o play (link de YouTube).
 - *Edição*: filme editar (id) - guia pop up
     - Página para correção de dados de algum filme já cadastrado (inclusive trocar a capa).
 - *Usuário*: usuario lista
@@ -71,7 +71,7 @@ O `createsuperuser` cria a conta de administrador (você escolhe nome e senha).
 - `/pessoas/`: login · `/pessoas/cadastro/`: criar conta · `/pessoas/perfil/`: perfil
 - `/admin/`: administração do Django
 
-As imagens e vídeos enviados ficam na pasta `media/` (não versionada).
+As imagens enviadas ficam na pasta `media/` (não versionada).
 
 ## Equipe
 - Nome da dev A: Isabela Maia
