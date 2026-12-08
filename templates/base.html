@@ -29,20 +29,24 @@
                     <li>
                         <a href="{% url 'pessoas:perfil_usuario' %}" class="user-link">
                             {% if user.perfil.foto %}
-                                <img 
-                                src="{{ user.perfil.foto.url }}" 
+                                <img
+                                src="{{ user.perfil.foto.url }}"
                                 alt="{{ user.username }}" class="foto-nav">
                             {% else %}
                                 <!-- Avatar padrão caso o usuário não tenha enviado foto -->
-                                 <img
-                                 src="{% static 'img/default-avatar.png' %}"
-                                 alt="{{ user.username }}"
-                                 class="foto-nav">
+                                <img
+                                src="{% static 'img/default-avatar.png' %}"
+                                alt="{{ user.username }}"
+                                class="foto-nav">
                             {% endif %}
                         </a>
                     </li>
                     <li>
-                        <a href="{% url 'pessoas:logout' %}">Sair</a>
+                        <!-- Logout por POST (com proteção CSRF) -->
+                        <form method="post" action="{% url 'pessoas:logout' %}" class="form-logout">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-logout">Sair</button>
+                        </form>
                     </li>
                 {% else %}
                     <li>

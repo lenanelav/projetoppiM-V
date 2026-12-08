@@ -1,8 +1,12 @@
 {% extends 'base.html' %}
+{% load permissoes %}
 
 {% block title %}Catálogo de Filmes{% endblock %}
 
 {% block content %}
+    {% if user|pode_editar %}
+    <a href="{% url 'filmes:adicionar_filme' %}">Adicionar filme</a>
+  {% endif %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="text-white">Catálogo de Filmes</h2>
     <!-- Botão que leva para o formulário de cadastro -->
@@ -21,7 +25,7 @@
                 <div class="card-body">
                     <h5 class="card-title text-white fw-bold">{{ filme.titulo }}</h5>
                     {% if filme.categoria %}
-                        <p class="card-text text-muted small mb-3">{{ filme.categoria.nome }}</p>
+                       {{ filme.categoria.nome }}>
                     {% endif %}
                     <p class="card-text text-muted small">{{ filme.descricao|truncatewords:15 }}</p>
                     <!-- stretched-link: o card inteiro leva aos detalhes -->
