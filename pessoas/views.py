@@ -67,7 +67,19 @@ def logout_usuario(request):
 def perfil_usuario(request):
     perfil, _ = Perfil.objects.get_or_create(user=request.user)
 
-    return render(request, 'pessoas/perfil.html', {'usuario': request.user, 'perfil': perfil})
+    curtidas = (
+        Curtida.objects.filter(usuario=request.user)
+        .select_related('filme')
+    )
+    paginator = Paginator(curtidas, 6)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    return render(request, 'pessoas/perfil.html', {
+        'usuario': request.user,
+        'perfil': perfil,
+        'page_obj': page_obj,
+        'total_curtidas': paginator.count,
+    })
 
 
 # Editar perfil do usuário

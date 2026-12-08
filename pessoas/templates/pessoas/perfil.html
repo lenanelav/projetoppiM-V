@@ -44,4 +44,40 @@
     </div>
 
 </div>
+
+    <section class="filmes-curtidos">
+  <h2>Filmes curtidos ({{ total_curtidas }})</h2>
+
+  {% for curtida in page_obj %}
+    <div class="card-curtido">
+      {% if curtida.filme.cartaz %}
+        <img src="{{ curtida.filme.cartaz.url }}" alt="Cartaz de {{ curtida.filme.titulo }}" width="80">
+      {% endif %}
+      <a href="{% url 'filmes:detalhes_filme' curtida.filme.pk %}">{{ curtida.filme.titulo }}</a>
+
+      <form method="post" action="{% url 'pessoas:alternar_curtida' curtida.filme.pk %}" class="form-curtir">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="btn-curtir curtido">Descurtir</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>Você ainda não curtiu nenhum filme.
+       <a href="{% url 'filmes:listar_filmes' %}">Explore o catálogo</a>.</p>
+  {% endfor %}
+
+  {% if page_obj.has_other_pages %}
+    <nav class="paginacao">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+
+
 {% endblock %}
