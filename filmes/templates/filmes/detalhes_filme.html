@@ -7,6 +7,9 @@
     {% if filme.capa %}
         <img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}" class="capa-filme">
     {% endif %}
+    {% if filme.categoria %}
+        <p><strong>Categoria:</strong> {{ filme.categoria.nome|default:"Sem categoria" }}</p>
+    {% endif %}
     <p><strong>Título:</strong> {{ filme.titulo }}</p>
     <p><strong>Descrição:</strong> {{ filme.descricao }}</p>
     <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
