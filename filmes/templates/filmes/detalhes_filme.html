@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+{% load permissoes %}
 {% block title %}Detalhes do Filme{% endblock %}
 
 {% block content %}
@@ -23,6 +23,9 @@
     {% endif %}
 
    <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
-   <a href="{% url 'filmes:editar_filme' filme.id %}">Editar Filme</a>
+
+   {% if user|pode_editar %}
+    <a href="{% url 'filmes:editar_filme' filme.id %}">Editar Filme</a>
+    {% endif %}
    <a href="{% url 'filmes:assistir_filme' filme.id %}">Assistir Filme</a>
 {% endblock %}
