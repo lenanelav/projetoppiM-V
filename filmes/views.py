@@ -2,8 +2,10 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
 from django.shortcuts import render, redirect, get_object_or_404
 
+from django.contrib import messages
+from django.db.models import Count
 from pessoas.permissions import usuario_editor
-from .forms import FilmeForm
+from .forms import FilmeForm, CategoriaForm
 from .models import Filme, Categoria
 
 ORDENACOES = {
@@ -89,3 +91,58 @@ def editar_filme(request, filme_id):
         form = FilmeForm(instance=filme)
 
     return render(request, 'filmes/editar_filme.html', {'form': form, 'filme': filme})
+
+@login_required
+@user_passes_test(usuario_editor)
+def listar_categorias(request):
+    categorias = Categoria.objects.annotate(total_filmes=Count('filmes'))
+    return render(request, 'filmes/listar_categorias.html', {'categorias': categorias})
+
+
+@login_required
+@user_passes_test(usuario_editor)
+def adicionar_categoria(request):
+    if request.method == 'POST':
+        form = CategoriaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Categoria criada com sucesso!')
+            return redirect('filmes:listar_categorias')
+    else:
+        form = CategoriaForm()
+
+    return render(request, 'filmes/form_categoria.html',
+                  {'form': form, 'titulo': 'Nova categoria'})
+
+
+@login_required
+@user_passes_test(usuario_editor)
+def editar_categoria(request, categoria_id):
+    categoria = get_object_or_404(Categoria, id=categoria_id)
+    if request.method == 'POST':
+        form = CategoriaForm(request.POST, instance=categoria)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Categoria atualizada com sucesso!')
+            return redirect('filmes:listar_categorias')
+    else:
+        form = CategoriaForm(instance=categoria)
+
+    return render(request, 'filmes/form_categoria.html',
+                  {'form': form, 'titulo': 'Editar categoria'})
+
+
+@login_required
+@user_passes_test(usuario_editor)
+def excluir_categoria(request, categoria_id):
+    categoria = get_object_or_404(Categoria, id=categoria_id)
+    if request.method == 'POST':
+        nome = categoria.nome
+        categoria.delete()
+        messages.success(request, f'Categoria "{nome}" excluída.')
+        return redirect('filmes:listar_categorias')
+
+    return render(request, 'filmes/excluir_categoria.html', {
+        'categoria': categoria,
+        'total_filmes': categoria.filmes.count(),
+    })

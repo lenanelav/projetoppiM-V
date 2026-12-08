@@ -1,5 +1,5 @@
 from django import forms
-from .models import Filme, extrair_id_youtube
+from .models import Filme, Categoria, extrair_id_youtube
 
 class FilmeForm(forms.ModelForm):
     class Meta:
@@ -18,3 +18,10 @@ class FilmeForm(forms.ModelForm):
             raise forms.ValidationError('Link inválido do YouTube, infromar link válido.')
         return url
 
+class CategoriaForm(forms.ModelForm):
+    class Meta:
+        model = Categoria
+        fields = ['nome']
+        error_messages = {
+            'nome': {'unique': 'Já existe uma categoria com esse nome.'},
+        }
