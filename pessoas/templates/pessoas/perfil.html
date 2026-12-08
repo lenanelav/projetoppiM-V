@@ -34,7 +34,12 @@
         <p><strong>Telefone:</strong> {{ perfil.telefone }}</p>
     {% endif %}
 
-    <div>
+    {% if perfil.biografia %}
+        <p><strong>Biografia:</strong> {{ perfil.biografia }}</p>
+    {% endif %}
+
+    <div class="perfil-acoes">
+        <a href="{% url 'pessoas:editar_perfil' %}" class="btn btn-primary">Editar Perfil</a>
         <a href="{% url 'pessoas:logout' %}" class="btn btn-outline-danger">Sair da Conta</a>
     </div>
 

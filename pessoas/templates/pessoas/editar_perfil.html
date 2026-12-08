@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Perfil{% endblock %}
+
+{% block content %}
+
+<div class="col-md-6 mx-auto card bg-dark text-white p-4 shadow-sm">
+
+    <h3 class="mb-3 text-center">Editar Perfil</h3>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        {{ perfil_form.as_p }}
+        <button type="submit" class="btn btn-primary w-100 mt-3">
+            Salvar Alterações
+        </button>
+    </form>
+
+    <p class="mt-3 text-center text-muted">
+        <a href="{% url 'pessoas:perfil_usuario' %}" class="text-warning">Voltar para o perfil</a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -4,21 +4,21 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required 
 from django.contrib import messages 
 from .models import Perfil
-from .forms import UserRegisterForm
+from .forms import UserRegisterForm, UserUpdateForm, PerfilForm
 
 # Create your views here.
 
 # Cadastrar usuario
 def cadastrar_usuario(request):
     if request.method == 'POST': 
-        form = UserRegisterForm(request.POST)
+        form = UserRegisterForm(request.POST, request.FILES)
         if form.is_valid():
             user = form.save()
             login(request, user)  # Loga o usuário após o cadastro
 
             Perfil.objects.get_or_create(user=user)
 
-            messages.success(request, 'Cadastro realizado com sucesso! Faça login para continuar.')
+            messages.success(request, 'Cadastro realizado com sucesso!')
             return redirect('pessoas:perfil_usuario')
     else:
         form = UserRegisterForm()
@@ -56,3 +56,23 @@ def perfil_usuario(request):
     perfil, _ = Perfil.objects.get_or_create(user=request.user)
 
     return render(request, 'pessoas/perfil.html', {'usuario': request.user, 'perfil': perfil})
+
+# Editar perfil do usuário
+@login_required
+def editar_perfil(request):
+    perfil, _ = Perfil.objects.get_or_create(user=request.user)
+
+    if request.method == 'POST':
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        perfil_form = PerfilForm(request.POST, request.FILES, instance=perfil)
+
+        if user_form.is_valid() and perfil_form.is_valid():
+            user_form.save()
+            perfil_form.save()
+            messages.success(request, 'Perfil atualizado com sucesso!')
+            return redirect('pessoas:perfil_usuario')
+    else:
+        user_form = UserUpdateForm(instance=request.user)
+        perfil_form = PerfilForm(instance=perfil)
+
+    return render(request, 'pessoas/editar_perfil.html', {'user_form': user_form, 'perfil_form': perfil_form})
