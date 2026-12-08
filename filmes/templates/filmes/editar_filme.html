@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% include 'pessoas/_botao_curtir.html' with filme=filme curtido=curtido total=total_curtidas %}
 
 {% block title %}Editar Filme{% endblock %}
 

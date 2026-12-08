@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load permissoes %}
+{% include 'pessoas/_botao_curtir.html' with filme=filme curtido=filme.curtido total=filme.total_curtidas %}
 
 {% block title %}Catálogo de Filmes{% endblock %}
 

@@ -49,6 +49,11 @@ def listar_filmes(request):
 
 def detalhes_filme(request, filme_id):
     filme = get_object_or_404(Filme, id=filme_id)
+    total_curtidas = filme.curtidas.count()
+    curtido = (
+    request.user.is_authenticated
+    and filme.curtidas.filter(usuario=request.user).exists()
+)
     return render(request, 'filmes/detalhes_filme.html', {'filme': filme})
 
 
