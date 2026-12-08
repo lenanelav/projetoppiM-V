@@ -146,3 +146,15 @@ def excluir_categoria(request, categoria_id):
         'categoria': categoria,
         'total_filmes': categoria.filmes.count(),
     })
+
+@login_required
+@user_passes_test(usuario_editor)
+def excluir_filme(request, filme_id):
+    filme = get_object_or_404(Filme, id=filme_id)
+    if request.method == 'POST':
+        titulo = filme.titulo
+        filme.delete()
+        messages.success(request, f'Filme "{titulo}" excluído.')
+        return redirect('filmes:listar_filmes')
+
+    return render(request, 'filmes/excluir_filme.html', {'filme': filme})

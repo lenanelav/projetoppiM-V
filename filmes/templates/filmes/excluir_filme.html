@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir filme{% endblock %}
+
+{% block content %}
+    <h2>Excluir filme</h2>
+    <p>Tem certeza que deseja excluir <strong>{{ filme.titulo }}</strong>?
+       Essa ação não pode ser desfeita e remove também as curtidas deste filme.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-perigo">Sim, excluir</button>
+        <a href="{% url 'filmes:detalhes_filme' filme.id %}">Cancelar</a>
+    </form>
+{% endblock %}
