@@ -35,30 +35,44 @@ O administrador terá acesso também a:
     - Aqui ele pode visualizar todos os usuários cadastrados
 
 
-Perfis públicos:
-nome: valentina
-senha: lenanelav123
-
-nome: P2Gerson
-senha: maia@123
+## Tecnologias
+- Python 3 e Django
+- SQLite
+- Pillow (upload de capas e fotos de perfil)
+- HTML e CSS (Bootstrap-like próprio em `static/css/style.css`)
 
 ## Como rodar
 
-O projeto deve rodar dentro de um ambiente virtual com as dependências do `requirements.txt` instaladas
-(Django e Pillow; o Pillow é necessário para as fotos de perfil e as capas dos filmes).
+Pré-requisito: Python 3 instalado.
 
 ```bash
+git clone https://github.com/lenanelav/projetoppiM-V.git
+cd projetoppiM-V
+
 python -m venv venv
 venv\Scripts\activate          # Windows  (Linux/macOS: source venv/bin/activate)
+
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Principais endereços:
-- `http://127.0.0.1:8000/`: catálogo de filmes (tela inicial)
-- `http://127.0.0.1:8000/filmes/adicionar_filme/`: cadastrar filme (com capa)
-- `http://127.0.0.1:8000/pessoas/`: login · `/pessoas/cadastro/`: criar conta · `/pessoas/perfil/`: perfil
-- `http://127.0.0.1:8000/admin/`: administração do Django
+O banco `db.sqlite3` não vem no repositório: ele é criado pelo `migrate`.
+O `createsuperuser` cria a conta de administrador (você escolhe nome e senha).
 
-As imagens enviadas (capas e fotos de perfil) ficam na pasta `media/`.
+## Contas de teste
+- **Administrador:** a conta criada com `createsuperuser`, usada em `/admin/`.
+- **Usuário comum:** crie pela tela `/pessoas/cadastro/`.
+
+## Principais endereços
+- `/`: catálogo de filmes (tela inicial)
+- `/filmes/adicionar_filme/`: cadastrar filme
+- `/pessoas/`: login · `/pessoas/cadastro/`: criar conta · `/pessoas/perfil/`: perfil
+- `/admin/`: administração do Django
+
+As imagens e vídeos enviados ficam na pasta `media/` (não versionada).
+
+## Equipe
+- Nome da dev A: Isabela Maia
+- Nome da dev B: Valentina Marques
