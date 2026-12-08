@@ -3,14 +3,22 @@
 {% block title %}Assistir Filme{% endblock %}
 
 {% block content %}
-    <h2>Assistir Filme</h2>
-    {% if filme.capa %}
-        <img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}" class="capa-filme">
+     <h2>{{ filme.titulo }}</h2>
+
+    {% if filme.video_embed_url %}
+        <div style="position:relative; padding-bottom:56.25%; height:0; max-width:900px; margin-bottom:1.5rem;">
+            <iframe src="{{ filme.video_embed_url }}"
+                    title="{{ filme.titulo }}"
+                    style="position:absolute; top:0; left:0; width:100%; height:100%; border:0; border-radius:12px;"
+                    allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    {% else %}
+        <p class="text-muted">Este filme ainda não tem vídeo disponível.</p>
     {% endif %}
-    <p><strong>Título:</strong> {{ filme.titulo }}</p>
-    <p><strong>Descrição:</strong> {{ filme.descricao }}</p>
-    <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
-    <p><strong>Duração:</strong> {{ filme.duracao }} minutos</p>
-    <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
-    <a href="{% url 'filmes:detalhes_filme' filme.id %}">Detalhes do Filme</a>
+
+    <p>
+        <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
+        <a href="{% url 'filmes:detalhes_filme' filme.id %}">Detalhes do Filme</a>
+    </p>
 {% endblock %}

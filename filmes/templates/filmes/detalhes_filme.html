@@ -14,6 +14,14 @@
     <p><strong>Descrição:</strong> {{ filme.descricao }}</p>
     <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
     <p><strong>Duração:</strong> {{ filme.duracao }} minutos</p>
+    
+    {% if filme.diretor %}
+    <p><strong>Diretor:</strong> {{ filme.diretor }}</p>
+    {% endif %}
+    {% if filme.trailer %}
+        <p><a href="{{ filme.trailer }}" target="_blank" rel="noopener">Ver trailer</a></p>
+    {% endif %}
+
    <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
    <a href="{% url 'filmes:editar_filme' filme.id %}">Editar Filme</a>
    <a href="{% url 'filmes:assistir_filme' filme.id %}">Assistir Filme</a>
