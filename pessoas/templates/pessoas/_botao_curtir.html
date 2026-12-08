@@ -1,0 +1,13 @@
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'pessoas:alternar_curtida' filme.pk %}" class="form-curtir">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="btn-curtir {% if curtido %}curtido{% endif %}">
+      {% if curtido %}♥ Curtido{% else %}♡ Curtir{% endif %} ({{ total }})
+    </button>
+  </form>
+{% else %}
+  <a href="{% url 'pessoas:login' %}?next={{ request.get_full_path|urlencode }}" class="btn-curtir">
+    ♡ Curtir ({{ total }})
+  </a>
+{% endif %}

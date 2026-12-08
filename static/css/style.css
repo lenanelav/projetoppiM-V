@@ -622,3 +622,7 @@ footer p { margin: 0; }
     .p-4 { padding: 1.25rem !important; }
     main > a { width: 100%; margin-right: 0; }
 }
+
+.form-curtir { display: inline; margin: 0; }
+.btn-curtir { cursor: pointer; border: 1px solid #ccc; background: #fff; padding: 4px 10px; border-radius: 6px; text-decoration: none; color: inherit; }
+.btn-curtir.curtido { background: #e63946; color: #fff; border-color: #e63946; }
