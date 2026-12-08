@@ -21,6 +21,9 @@
                 {% if filme.capa %}
                     <img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}" class="card-img-top">
                 {% endif %}
+    {% if filme.categoria %}
+        {{ filme.categoria.nome }}
+    {% endif %}
                 <!-- Informações do filme -->
                 <div class="card-body">
                     <h5 class="card-title text-white fw-bold">{{ filme.titulo }}</h5>
