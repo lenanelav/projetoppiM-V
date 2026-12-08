@@ -8,6 +8,14 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from .models import Perfil
 from .forms import UserRegisterForm, UserUpdateForm, PerfilForm
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.models import User
+from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404
+from django.utils.http import url_has_allowed_host_and_scheme
+from filmes.models import Filme
+from .models import Perfil, Curtida
+from .permissions import usuario_editor
 
 
 # Cadastrar usuario
@@ -101,3 +109,21 @@ def editar_perfil(request):
         perfil_form = PerfilForm(instance=perfil)
 
     return render(request, 'pessoas/editar_perfil.html', {'user_form': user_form, 'perfil_form': perfil_form})
+
+@login_required
+@require_POST
+def alternar_curtida(request, filme_id):
+    filme = get_object_or_404(Filme, pk=filme_id)
+    curtida, criada = Curtida.objects.get_or_create(usuario=request.user, filme=filme)
+
+    if criada:
+        messages.success(request, f'Você curtiu "{filme.titulo}".')
+    else:
+        curtida.delete()
+        messages.info(request, f'Você removeu a curtida de "{filme.titulo}".')
+
+    # Volta para a página de origem (com busca, categoria e página preservadas)
+    next_url = request.POST.get('next')
+    if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+        return redirect(next_url)
+    return redirect('filmes:detalhes_filme', filme.pk)
