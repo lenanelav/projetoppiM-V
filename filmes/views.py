@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Filme
 from .forms import FilmeForm
+from django.contrib.auth.decorators import login_required, user_passes_test
+from pessoas.permissions import usuario_editor
+
 
 def listar_filmes(request):
     filmes = Filme.objects.all()
@@ -38,3 +41,13 @@ def editar_filme(request, filme_id):
         form = FilmeForm(instance=filme)
         
     return render(request, 'filmes/editar_filme.html', {'form': form, 'filme': filme})
+
+@login_required
+@user_passes_test(usuario_editor)
+def adicionar_filme(request):
+    ...
+
+@login_required
+@user_passes_test(usuario_editor)
+def editar_filme(request, pk):
+    ...
