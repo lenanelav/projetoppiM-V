@@ -1,4 +1,4 @@
-{% load static %}
+{% load static permissoes %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -20,9 +20,11 @@
         <nav>
             <ul>
                 <!-- Link para o Catálogo -->
-                <li>
-                    <a href="{% url 'filmes:listar_filmes' %}">Catálogo de Filmes</a>
-                </li>
+                {% if user|pode_editar %}
+                    <li>
+                        <a href="{% url 'filmes:listar_categorias' %}">Categorias</a>
+                    </li>
+                {% endif %}
 
                 <!-- Links Dinâmicos de Autenticação -->
                 {% if user.is_authenticated %}
