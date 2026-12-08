@@ -5,38 +5,69 @@
 {% block title %}Catálogo de Filmes{% endblock %}
 
 {% block content %}
-    {% if user|pode_editar %}
-    <a href="{% url 'filmes:adicionar_filme' %}">Adicionar filme</a>
-  {% endif %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="text-white">Catálogo de Filmes</h2>
-    <!-- Botão que leva para o formulário de cadastro -->
-    <a href="{% url 'filmes:adicionar_filme' %}" class="btn btn-primary">Adicionar Novo Filme</a>
+    {% if user|pode_editar %}
+        <a href="{% url 'filmes:adicionar_filme' %}" class="btn btn-primary">Adicionar Novo Filme</a>
+    {% endif %}
 </div>
+
+<form method="get" class="filtros">
+    <input type="text" name="busca" value="{{ busca }}" placeholder="Pesquisar título">
+
+    <select name="categoria">
+        <option value="">Todas as categorias</option>
+        {% for categoria in categorias %}
+            <option value="{{ categoria.id }}"
+                {% if categoria.id|stringformat:"s" == categoria_selecionada %}selected{% endif %}>
+                {{ categoria.nome }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="ordem">
+        <option value="recentes" {% if ordem == 'recentes' %}selected{% endif %}>Mais recentes</option>
+        <option value="titulo" {% if ordem == 'titulo' %}selected{% endif %}>Título A–Z</option>
+        <option value="ano" {% if ordem == 'ano' %}selected{% endif %}>Ano (mais novo)</option>
+    </select>
+
+    <button type="submit">Filtrar</button>
+    <a href="{% url 'filmes:listar_filmes' %}">Limpar</a>
+</form>
 
 <div class="row">
     {% for filme in filmes %}
         <div class="col-md-4 col-lg-3 mb-4">
             <div class="card card-filme h-100 shadow-sm">
-                <!-- Capa do filme -->
                 {% if filme.capa %}
                     <img src="{{ filme.capa.url }}" alt="Capa de {{ filme.titulo }}" class="card-img-top">
                 {% endif %}
-                <!-- Informações do filme -->
                 <div class="card-body">
                     <h5 class="card-title text-white fw-bold">{{ filme.titulo }}</h5>
                     {% if filme.categoria %}
-                       {{ filme.categoria.nome }}>
+                        <p class="text-muted small mb-3">{{ filme.categoria.nome }}</p>
                     {% endif %}
                     <p class="card-text text-muted small">{{ filme.descricao|truncatewords:15 }}</p>
-                    <!-- stretched-link: o card inteiro leva aos detalhes -->
                     <a href="{% url 'filmes:detalhes_filme' filme.id %}" class="btn btn-sm btn-outline-light stretched-link">Ver Detalhes</a>
                 </div>
             </div>
         </div>
-
     {% empty %}
-        <p class="text-muted">Nenhum filme cadastrado.</p>
+        <p class="text-muted">Nenhum filme encontrado.</p>
     {% endfor %}
 </div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="paginacao">
+    {% if page_obj.has_previous %}
+        <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Próxima</a>
+    {% endif %}
+</nav>
+{% endif %}
 {% endblock %}
