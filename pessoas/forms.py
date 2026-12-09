@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm 
 from django.contrib.auth.models import User
 from .models import Perfil
+import re
 
 class UserRegisterForm(UserCreationForm):
     # Campos adicionais do modelo Perfil
@@ -49,19 +50,31 @@ class UserRegisterForm(UserCreationForm):
 
 # Edição do perfil: dados do User (nome e email) + dados do Perfil
 class UserUpdateForm(forms.ModelForm):
+    email = forms.EmailField(required=True, label='E-mail')
+
     class Meta:
         model = User
-        fields = ['username', 'email']
+        fields = ['email']
+
+    def clean_email(self):
+        email = self.cleaned_data['email'].lower()
+        if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError('Este e-mail já está em uso.')
+        return email
 
 
 class PerfilForm(forms.ModelForm):
     class Meta:
         model = Perfil
-        fields = ['foto', 'telefone', 'biografia']
+        fields = ['telefone', 'biografia', 'foto']
         widgets = {
-            'telefone': forms.TextInput(attrs={'placeholder': '(00) 0000-0000'}),
-            'biografia': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Quem é você?'}),
-        }
-        labels = {
-            'foto': 'Foto de Perfil',
-        }
+                    'telefone': forms.TextInput(attrs={'placeholder': '(00) 0000-0000'}),
+                    'biografia': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Quem é você?'}),
+                }
+
+    def clean_telefone(self):
+        telefone = self.cleaned_data.get('telefone', '')
+        digitos = re.sub(r'\D', '', telefone or '')
+        if telefone and not 10 <= len(digitos) <= 11:
+            raise forms.ValidationError('Informe um telefone válido com DDD.')
+        return telefone

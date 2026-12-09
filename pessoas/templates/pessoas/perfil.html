@@ -76,6 +76,7 @@
         <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
       {% endif %}
     </nav>
+    <a href="{% url 'pessoas:editar_perfil' %}" class="btn-editar-perfil">Editar perfil</a>
   {% endif %}
 </section>
 

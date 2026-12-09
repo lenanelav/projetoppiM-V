@@ -4,6 +4,16 @@
 
 {% block content %}
 
+ <h2>Editar perfil</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ perfil_form.as_p }}
+    <button type="submit">Salvar alterações</button>
+    <a href="{% url 'pessoas:perfil_usuario' %}">Cancelar</a>
+  </form>
+
 <div class="col-md-6 mx-auto card bg-dark text-white p-4 shadow-sm">
 
     <h3 class="mb-3 text-center">Editar Perfil</h3>
