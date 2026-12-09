@@ -26,6 +26,7 @@
 
    {% if user|pode_editar %}
     <a href="{% url 'filmes:editar_filme' filme.id %}">Editar Filme</a>
+    <a href="{% url 'filmes:excluir_filme' filme.id %}">Excluir Filme</a>
     {% endif %}
    <a href="{% url 'filmes:assistir_filme' filme.id %}">Assistir Filme</a>
 {% endblock %}
