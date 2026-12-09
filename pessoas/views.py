@@ -127,3 +127,15 @@ def alternar_curtida(request, filme_id):
     if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
         return redirect(next_url)
     return redirect('filmes:detalhes_filme', filme.pk)
+
+# Lista de usuários (somente editores / administrador)
+@login_required
+@user_passes_test(usuario_editor)
+def lista_usuarios(request):
+    usuarios = User.objects.prefetch_related('groups').order_by('username')
+    page_obj = Paginator(usuarios, 10).get_page(request.GET.get('page'))
+
+    return render(request, 'pessoas/lista_usuarios.html', {
+        'usuarios': page_obj,
+        'page_obj': page_obj,
+    })

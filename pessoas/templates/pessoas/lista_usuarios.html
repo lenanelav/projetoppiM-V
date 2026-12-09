@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuários{% endblock %}
+
+{% block content %}
+<h2 class="text-white mb-4">Usuários cadastrados</h2>
+
+<table class="tabela">
+    <thead>
+        <tr>
+            <th>Usuário</th>
+            <th>E-mail</th>
+            <th>Cadastro</th>
+            <th>Grupos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in usuarios %}
+        <tr>
+            <td>
+                {{ u.username }}
+                {% if u.is_superuser %}<span class="text-muted small">(admin)</span>{% endif %}
+            </td>
+            <td>{{ u.email|default:"Não informado" }}</td>
+            <td>{{ u.date_joined|date:"d/m/Y" }}</td>
+            <td>
+                {% for grupo in u.groups.all %}{{ grupo.name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted">Nenhum usuário encontrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="paginacao">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+    {% endif %}
+
+    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}
