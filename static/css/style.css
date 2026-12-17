@@ -638,9 +638,26 @@ footer p { margin: 0; }
     gap: 1rem;
     margin-top: 2rem;
 }
-.form-curtir { display: inline; margin: 0; }
-.btn-curtir { cursor: pointer; border: 1px solid #ccc; background: #fff; padding: 4px 10px; border-radius: 6px; text-decoration: none; color: inherit; }
-.btn-curtir.curtido { background: #e63946; color: #fff; border-color: #e63946; }
+.form-curtir { display: inline; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.btn-curtir,
+button.btn-curtir {
+    cursor: pointer;
+    display: inline-block;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-main);
+    padding: 4px 12px;
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+.btn-curtir:hover,
+button.btn-curtir:hover { border-color: var(--accent-red); color: var(--text-strong); }
+.btn-curtir.curtido,
+button.btn-curtir.curtido { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+
+/* o link "stretched" cobre o card; o botão de curtir fica acima dele */
+.curtir-card { position: relative; z-index: 2; margin-top: 0.75rem; }
 
 .tabela {
     width: 100%;

@@ -20,6 +20,10 @@
         <nav>
             <ul>
                 <!-- Link para o Catálogo -->
+                <li>
+                    <a href="{% url 'filmes:listar_filmes' %}">Catálogo de Filmes</a>
+                </li>
+
                 {% if user|pode_editar %}
                     <li>
                         <a href="{% url 'filmes:listar_categorias' %}">Categorias</a>

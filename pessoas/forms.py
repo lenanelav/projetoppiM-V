@@ -4,6 +4,13 @@ from django.contrib.auth.models import User
 from .models import Perfil
 import re
 
+
+def validar_telefone(telefone):
+    digitos = re.sub(r'\D', '', telefone or '')
+    if telefone and not 10 <= len(digitos) <= 11:
+        raise forms.ValidationError('Informe um telefone válido com DDD.')
+    return telefone
+
 class UserRegisterForm(UserCreationForm):
     # Campos adicionais do modelo Perfil
     telefone = forms.CharField(
@@ -31,6 +38,9 @@ class UserRegisterForm(UserCreationForm):
             'email', 'telefone', 'biografia', 'foto'
             )
 
+    def clean_telefone(self):
+        return validar_telefone(self.cleaned_data.get('telefone', ''))
+
     def save(self, commit=True):
         # Salva o usuário User
         user = super().save(commit=commit)
@@ -48,7 +58,7 @@ class UserRegisterForm(UserCreationForm):
         return user
 
 
-# Edição do perfil: dados do User (nome e email) + dados do Perfil
+# Edição do perfil: e-mail do User + dados do Perfil
 class UserUpdateForm(forms.ModelForm):
     email = forms.EmailField(required=True, label='E-mail')
 
@@ -73,8 +83,4 @@ class PerfilForm(forms.ModelForm):
                 }
 
     def clean_telefone(self):
-        telefone = self.cleaned_data.get('telefone', '')
-        digitos = re.sub(r'\D', '', telefone or '')
-        if telefone and not 10 <= len(digitos) <= 11:
-            raise forms.ValidationError('Informe um telefone válido com DDD.')
-        return telefone
+        return validar_telefone(self.cleaned_data.get('telefone', ''))

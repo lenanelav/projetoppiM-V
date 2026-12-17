@@ -132,6 +132,5 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_URL = 'pessoas:login'                 
 LOGIN_REDIRECT_URL = 'filmes:listar_filmes'
 LOGOUT_REDIRECT_URL = 'filmes:listar_filmes'

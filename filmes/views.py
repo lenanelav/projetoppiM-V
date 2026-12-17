@@ -4,6 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 
 from django.contrib import messages
 from django.db.models import Count
+from pessoas.models import Curtida
 from pessoas.permissions import usuario_editor
 from .forms import FilmeForm, CategoriaForm
 from .models import Filme, Categoria
@@ -22,7 +23,9 @@ def listar_filmes(request):
     if ordem not in ORDENACOES:
         ordem = 'recentes'
 
-    filmes = Filme.objects.select_related('categoria')
+    filmes = Filme.objects.select_related('categoria').annotate(
+        total_curtidas=Count('curtidas')
+    )
 
     if busca:
         filmes = filmes.filter(titulo__icontains=busca)
@@ -38,8 +41,19 @@ def listar_filmes(request):
     parametros = request.GET.copy()
     parametros.pop('page', None)
 
+    # Marca quais filmes da página o usuário logado já curtiu
+    filmes_pagina = list(page_obj)
+    ids_curtidos = set()
+    if request.user.is_authenticated:
+        ids_curtidos = set(
+            Curtida.objects.filter(usuario=request.user, filme__in=filmes_pagina)
+            .values_list('filme_id', flat=True)
+        )
+    for filme in filmes_pagina:
+        filme.curtido = filme.id in ids_curtidos
+
     return render(request, 'filmes/listar_filmes.html', {
-        'filmes': page_obj,
+        'filmes': filmes_pagina,
         'page_obj': page_obj,
         'categorias': Categoria.objects.all(),
         'busca': busca,
@@ -53,10 +67,14 @@ def detalhes_filme(request, filme_id):
     filme = get_object_or_404(Filme, id=filme_id)
     total_curtidas = filme.curtidas.count()
     curtido = (
-    request.user.is_authenticated
-    and filme.curtidas.filter(usuario=request.user).exists()
-)
-    return render(request, 'filmes/detalhes_filme.html', {'filme': filme})
+        request.user.is_authenticated
+        and filme.curtidas.filter(usuario=request.user).exists()
+    )
+    return render(request, 'filmes/detalhes_filme.html', {
+        'filme': filme,
+        'curtido': curtido,
+        'total_curtidas': total_curtidas,
+    })
 
 
 def assistir_filme(request, filme_id):

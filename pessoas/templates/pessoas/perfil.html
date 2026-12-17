@@ -40,7 +40,10 @@
 
     <div class="perfil-acoes">
         <a href="{% url 'pessoas:editar_perfil' %}" class="btn btn-primary">Editar Perfil</a>
-        <a href="{% url 'pessoas:logout' %}" class="btn btn-outline-danger">Sair da Conta</a>
+        <form method="post" action="{% url 'pessoas:logout' %}" class="form-logout">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger">Sair da Conta</button>
+        </form>
     </div>
 
 </div>
@@ -50,8 +53,8 @@
 
   {% for curtida in page_obj %}
     <div class="card-curtido">
-      {% if curtida.filme.cartaz %}
-        <img src="{{ curtida.filme.cartaz.url }}" alt="Cartaz de {{ curtida.filme.titulo }}" width="80">
+      {% if curtida.filme.capa %}
+        <img src="{{ curtida.filme.capa.url }}" alt="Cartaz de {{ curtida.filme.titulo }}" width="80">
       {% endif %}
       <a href="{% url 'filmes:detalhes_filme' curtida.filme.pk %}">{{ curtida.filme.titulo }}</a>
 
@@ -76,7 +79,6 @@
         <a href="?page={{ page_obj.next_page_number }}">Próxima</a>
       {% endif %}
     </nav>
-    <a href="{% url 'pessoas:editar_perfil' %}" class="btn-editar-perfil">Editar perfil</a>
   {% endif %}
 </section>
 

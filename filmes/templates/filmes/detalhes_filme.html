@@ -22,6 +22,8 @@
         <p><a href="{{ filme.trailer }}" target="_blank" rel="noopener">Ver trailer</a></p>
     {% endif %}
 
+    <p>{% include 'pessoas/_botao_curtir.html' with filme=filme curtido=curtido total=total_curtidas %}</p>
+
    <a href="{% url 'filmes:listar_filmes' %}">Voltar para a lista de filmes</a>
 
    {% if user|pode_editar %}
